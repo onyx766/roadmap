@@ -1,11 +1,19 @@
 {
     "agents": [
-        "claude_code",
-        "phpstorm"
+        "claude_code"
     ],
-    "editors": [
-        "claude_code",
-        "phpstorm"
+    "cloud": false,
+    "guidelines": true,
+    "herd_mcp": false,
+    "mcp": true,
+    "packages": [
+        "filament/filament"
     ],
-    "guidelines": []
+    "sail": false,
+    "skills": [
+        "laravel-best-practices",
+        "socialite-development",
+        "pest-testing",
+        "tailwindcss-development"
+    ]
 }

@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Changelogs;
 
 use Exception;
-use App\Models\Item;
 use App\Models\Changelog;
 use Filament\Tables\Table;
 use Filament\Schemas\Schema;
@@ -23,6 +22,7 @@ use Filament\Forms\Components\MarkdownEditor;
 use App\Filament\Resources\Changelogs\Pages\EditChangelog;
 use App\Filament\Resources\Changelogs\Pages\ListChangelogs;
 use App\Filament\Resources\Changelogs\Pages\CreateChangelog;
+use App\Filament\Resources\Changelogs\RelationManagers\ItemsRelationManager;
 
 class ChangelogResource extends Resource
 {
@@ -85,13 +85,6 @@ class ChangelogResource extends Resource
                     DateTimePicker::make('published_at')
                         ->label(trans('resources.published-at')),
 
-                    Select::make('related_items')
-                        ->label(trans('resources.changelog.related-items'))
-                        ->multiple()
-                        ->preload()
-                        ->relationship('items', 'title')
-                        ->getOptionLabelFromRecordUsing(fn (Item $record) => $record->title . ($record->project ? ' (' . $record->project->title . ')' : '')),
-
                     MarkdownEditor::make('content')
                         ->label(trans('resources.changelog.content'))
                         ->columnSpan(2)
@@ -100,7 +93,7 @@ class ChangelogResource extends Resource
                         ->maxLength(65535),
 
                     ]
-                )->columns(),
+                )->columns()->columnSpanFull(),
                 ]
             );
     }
@@ -157,7 +150,7 @@ class ChangelogResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ItemsRelationManager::class,
         ];
     }
 

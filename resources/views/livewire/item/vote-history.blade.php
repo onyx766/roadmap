@@ -1,27 +1,31 @@
 <div>
-    <x-filament::modal id="vote-history-modal" width="2xl">
+    <x-filament::modal id="vote-history-modal" width="3xl">
         <x-slot name="trigger">
             <button
                 type="button"
-                class="text-sm text-gray-500 hover:text-primary-500 dark:text-gray-400 dark:hover:text-primary-400 transition-colors cursor-pointer"
-                x-data
-                x-tooltip.raw="{{ trans('items.view-vote-history') }}"
+                class="text-sm text-gray-500 hover:text-primary-500 dark:text-gray-400 dark:hover:text-primary-400 transition-colors cursor-pointer border-b border-dotted border-gray-400"
             >
-                <x-heroicon-o-chart-bar class="w-5 h-5" />
+                {{ trans('items.vote-history') }}
             </button>
         </x-slot>
 
-        @if($this->item->votes()->exists())
-            @livewire(\App\Filament\Widgets\VoteHistoryChart::class, ['item' => $this->item])
+        @if($modalOpened)
+            @if($this->item->votes()->exists())
+                @livewire(\App\Filament\Widgets\VoteHistoryChart::class, ['item' => $this->item], key('vote-history-chart-' . $this->item->id))
+            @else
+                <x-filament::section>
+                    <x-slot name="heading">
+                        {{ trans('items.vote-history') }}
+                    </x-slot>
+                    <div class="text-center py-8 text-gray-500 dark:text-gray-400">
+                        {{ trans('items.no-vote-history') }}
+                    </div>
+                </x-filament::section>
+            @endif
         @else
-            <x-filament::section>
-                <x-slot name="heading">
-                    {{ trans('items.vote-history') }}
-                </x-slot>
-                <div class="text-center py-8 text-gray-500 dark:text-gray-400">
-                    {{ trans('items.no-vote-history') }}
-                </div>
-            </x-filament::section>
+            <div class="flex items-center justify-center py-12">
+                <x-filament::loading-indicator class="h-8 w-8" />
+            </div>
         @endif
     </x-filament::modal>
 </div>
